@@ -1,4 +1,4 @@
-const CommonTable = ({ columns, data, actions }) => {
+const CommonTable = ({ columns, data, actions, rowKey = "id" }) => {
   return (
     <div className="overflow-x-auto bg-white rounded-lg shadow">
       <table className="min-w-full">
@@ -21,7 +21,7 @@ const CommonTable = ({ columns, data, actions }) => {
           {data.length === 0 ? (
             <tr>
               <td
-                colSpan={columns.length + 1}
+                colSpan={columns.length + (actions ? 1 : 0)}
                 className="py-8 text-center text-gray-500"
               >
                 No Data Found
@@ -29,7 +29,10 @@ const CommonTable = ({ columns, data, actions }) => {
             </tr>
           ) : (
             data.map((item) => (
-              <tr key={item.id} className="border-b hover:bg-gray-50">
+              <tr
+                key={item[rowKey]}
+                className="border-b hover:bg-gray-50"
+              >
                 {columns.map((column) => (
                   <td key={column.key} className="px-6 py-4">
                     {column.render
