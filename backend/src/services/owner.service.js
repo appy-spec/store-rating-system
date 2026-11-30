@@ -1,20 +1,24 @@
 const ownerModel = require("../models/owner.model");
 
 const getDashboard = async (ownerId) => {
-  const store = await ownerModel.getOwnerStore(ownerId);
+  const stores = await ownerModel.getOwnerStore(ownerId);
 
-  if (!store) {
+  if (!stores || stores.length === 0) {
     throw new Error("Store not found.");
   }
 
-  const averageRating = await ownerModel.getAverageRating(ownerId);
-  const users = await ownerModel.getUsersWhoRated(ownerId);
+  const dashboard = await Promise.all(
+    stores.map(async (store) => {
+      const averageRating = await ownerModel.getAverageRating(store.id);
+      
+      return {
+        ...store,
+        averageRating,
+      };
+    })
+  );
 
-  return {
-    store,
-    averageRating,
-    users,
-  };
+  return dashboard;
 };
 
 const getRatings = async (ownerId) => {
