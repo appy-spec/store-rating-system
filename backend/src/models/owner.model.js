@@ -1,53 +1,31 @@
-const db = require("../config/db");
+const ownerModel = require("../models/owner.model");
 
-const getOwnerStore = async (ownerId) => {
-  const [rows] = await db.execute(
-    `SELECT id,name,email,address
-        FROM stores
-        WHERE owner_id = ?`,
-    [ownerId],
+const getDashboard = async (ownerId) => {
+  const stores = await ownerModel.getOwnerStore(ownerId);
+
+  if (!stores || stores.length === 0) {
+    throw new Error("Store not found.");
+  }
+
+  const dashboard = await Promise.all(
+    stores.map(async (store) => {
+      const averageRating = await ownerModel.getAverageRating(store.id);
+      
+      return {
+        ...store,
+        averageRating,
+      };
+    })
   );
 
-  return rows[0];
+  return dashboard;
 };
 
-const getAverageRating = async (ownerId) => {
-  const [[row]] = await db.execute(
-    `SELECT
-            ROUND(AVG(r.rating),2) AS averageRating
-        FROM stores s
-        LEFT JOIN ratings r
-            ON s.id = r.store_id
-        WHERE s.owner_id = ?`,
-    [ownerId],
-  );
-
-  return row.averageRating;
-};
-
-const getUsersWhoRated = async (ownerId) => {
-  const [rows] = await db.execute(
-    `SELECT
-            u.id,
-            u.name,
-            u.email,
-            r.rating,
-            r.created_at
-        FROM ratings r
-        INNER JOIN users u
-            ON u.id = r.user_id
-        INNER JOIN stores s
-            ON s.id = r.store_id
-        WHERE s.owner_id = ?
-        ORDER BY r.created_at DESC`,
-    [ownerId],
-  );
-
-  return rows;
+const getRatings = async (ownerId) => {
+  return await ownerModel.getUsersWhoRated(ownerId);
 };
 
 module.exports = {
-  getOwnerStore,
-  getAverageRating,
-  getUsersWhoRated,
+  getDashboard,
+  getRatings
 };
