@@ -133,25 +133,23 @@ Create a `.env` file
 
 ```env
 PORT=3000
-
 DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=your_password
-
 DB_NAME=store_rating_system
-
 JWT_SECRET=your_secret_key
-
 JWT_EXPIRES_IN=7d
-
 NODE_ENV=development
+ADMIN_EMAIL=admin@storesystem.com
+ADMIN_PASSWORD=your_password
 ```
 
 Run backend
 
 ```bash
-npm run dev
+npm run seed
+npm run start
 ```
 
 Backend runs at
