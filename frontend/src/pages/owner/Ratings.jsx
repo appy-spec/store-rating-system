@@ -15,8 +15,9 @@ function Ratings() {
   const [ratings, setRatings] = useState([]);
   const [loading, setLoading] = useState(true);
 
-   const { search, setSearch, filteredData } = useSearch(ratings, [
+  const { search, setSearch, filteredData } = useSearch(ratings, [
     "name",
+    "storeName",
   ]);
 
   const [sortBy, setSortBy] = useState("");
@@ -29,8 +30,9 @@ function Ratings() {
   const fetchRatings = async () => {
     try {
       const response = await getRatings();
-
-      setRatings(response.data.data);
+      setRatings(response.data.data || []);
+    } catch (error) {
+      console.error("Error fetching ratings:", error);
     } finally {
       setLoading(false);
     }
@@ -41,11 +43,13 @@ function Ratings() {
   }
 
   const columns = [
-
     {
       label: "User Name",
       key: "name",
-
+    },
+    {
+      label: "Store Name",
+      key: "storeName",
     },
     {
       label: "Rating",
@@ -54,8 +58,7 @@ function Ratings() {
     {
       label: "Rating Date",
       key: "created_at",
-    }
-    
+    },
   ];
 
   return (
@@ -74,29 +77,20 @@ function Ratings() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
             options={[
-              {
-                label: "Sort By",
-                value: "",
-              },
-              {
-                label: "User Name",
-                value: "name",
-              },
-              {
-                label: "Rating",
-                value: "rating",
-              },
-              {
-                label: "Rating Date",
-                value: "created_at",
-              },
+              { label: "Sort By", value: "" },
+              { label: "User Name", value: "name" },
+              { label: "Rating", value: "rating" },
+              { label: "Rating Date", value: "created_at" },
             ]}
           />
         </div>
       </div>
 
-      <CommonTable columns={columns} data={sortedRatings} />
-
+      <CommonTable
+        columns={columns}
+        data={sortedRatings}
+        rowKey="ratingId"
+      />
     </DashboardLayout>
   );
 }
