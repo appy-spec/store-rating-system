@@ -9,7 +9,7 @@ import RatingOverview from "../../components/owner/RatingOverview";
 import { getDashboard } from "../../services/owner.service";
 
 function Dashboard() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,9 +19,7 @@ function Dashboard() {
   const fetchDashboard = async () => {
     try {
       const response = await getDashboard();
-      setData(response.data.data);
-      console.log(response.data.data);
-
+      setData(response.data.data || []);
     } catch (error) {
       console.error("Error fetching dashboard data:", error);
     } finally {
@@ -33,10 +31,10 @@ function Dashboard() {
     return <Loader />;
   }
 
-  if (!data) {
+  if (!data || data.length === 0) {
     return (
       <DashboardLayout links={ownerLinks}>
-        <EmptyState message="Failed to load Dashboard"></EmptyState>
+        <EmptyState message="No stores found" />
       </DashboardLayout>
     );
   }
@@ -45,27 +43,36 @@ function Dashboard() {
     <DashboardLayout links={ownerLinks}>
       <h1 className="text-3xl font-bold mb-8">Owner Dashboard</h1>
 
-      <div className="grid lg:grid-cols-2 gap-8">
-        <Card>
-          <h2 className="text-xl font-bold mb-4">Store Information</h2>
+      <div className="max-h-[calc(100vh-180px)] overflow-y-auto pr-3 space-y-6">
+        {data.map((store) => (
+          <div
+            key={store.id}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+          >
+            <Card>
+              <h2 className="text-xl font-bold mb-4">
+                Store Information
+              </h2>
 
-          <p>
-            <strong>Name:</strong> {data.store.name}
-          </p>
+              <p>
+                <strong>Name:</strong> {store.name}
+              </p>
 
-          <p className="mt-3">
-            <strong>Email:</strong> {data.store.email}
-          </p>
+              <p className="mt-3">
+                <strong>Email:</strong> {store.email}
+              </p>
 
-          <p className="mt-3">
-            <strong>Address:</strong> {data.store.address}
-          </p>
-        </Card>
+              <p className="mt-3">
+                <strong>Address:</strong> {store.address}
+              </p>
+            </Card>
 
-        <RatingOverview
-          averageRating={data.averageRating}
-          storeName={data.store.name}
-        />
+            <RatingOverview
+              averageRating={store.averageRating}
+              storeName={store.name}
+            />
+          </div>
+        ))}
       </div>
     </DashboardLayout>
   );
