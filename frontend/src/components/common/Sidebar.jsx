@@ -38,7 +38,7 @@ const Sidebar = ({ links, mobileOpen, onClose }) => {
         `}
       >
         <div className="flex items-center justify-between mb-7 sm:mb-10">
-          <h1 className="text-2xl sm:text-3xl font-bold text-indigo-600">
+          <h1 className="text-2xl sm:text-2xl font-bold text-indigo-600">
             Store Rating
           </h1>
 
