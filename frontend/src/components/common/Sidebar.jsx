@@ -17,13 +17,13 @@ const Sidebar = ({ links, mobileOpen, onClose }) => {
           top-0
           left-0
           z-50
-          w-72
+          w-64 sm:w-72
           shrink-0
           bg-white
           border-r
           border-gray-200
           min-h-screen
-          p-6
+          p-4 sm:p-6
           transition-transform
           duration-300
           ease-in-out
@@ -37,21 +37,21 @@ const Sidebar = ({ links, mobileOpen, onClose }) => {
           }
         `}
       >
-        <div className="flex items-center justify-between mb-10">
-          <h1 className="text-3xl font-bold text-indigo-600">
+        <div className="flex items-center justify-between mb-7 sm:mb-10">
+          <h1 className="text-2xl sm:text-3xl font-bold text-indigo-600">
             Store Rating
           </h1>
 
           <button
             onClick={onClose}
-            className="min-[1016px]:hidden text-gray-600 hover:text-indigo-600 text-xl"
+            className="min-[1016px]:hidden text-gray-600 hover:text-indigo-600 text-lg sm:text-xl"
             aria-label="Close sidebar"
           >
             <FaTimes />
           </button>
         </div>
 
-        <nav className="flex flex-col gap-2">
+        <nav className="flex flex-col gap-1.5 sm:gap-2">
           {links.map((link) => (
             <NavLink
               end
@@ -60,7 +60,12 @@ const Sidebar = ({ links, mobileOpen, onClose }) => {
               onClick={onClose}
               className={({ isActive }) =>
                 `
-                  px-5 py-3 rounded-xl transition-all font-medium
+                  px-4 sm:px-5
+                  py-2.5 sm:py-3
+                  text-sm sm:text-base
+                  rounded-xl
+                  transition-all
+                  font-medium
                   ${
                     isActive
                       ? "bg-indigo-600 text-white"
